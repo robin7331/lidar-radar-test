@@ -176,10 +176,12 @@ class RadarWidget(QWidget):
         for r in [0.25, 0.5, 0.75, 1.0]:
             radius_px = radius * r
             painter.drawEllipse(QPointF(center_x, center_y), radius_px, radius_px)
-            
+
             # Draw label
             dist_cm = int((self.max_distance * r) / 10)
-            painter.drawText(int(center_x + 5), int(center_y - radius_px + 15), f"{dist_cm}cm")
+            painter.drawText(
+                int(center_x + 5), int(center_y - radius_px + 15), f"{dist_cm}cm"
+            )
 
         # Lines
         for angle in range(0, 360, 45):
